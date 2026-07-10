@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <style>
+    /* --- CSS RESET & VARIABLES --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary-bg: #1a1a2e;
+      --secondary-bg: #222831;
+      --hover-bg: #393e46;
+      --accent-color: #00adb5;
+      --text-light: #e5e5e5;
+      --text-dark: #333333;
+    }
+
+    body {
+      background-color: #f4f4f9;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* --- NAVIGATION BAR --- */
+    .navbar {
+      background-color: var(--primary-bg);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav-logo {
+      color: #fff;
+      font-size: 24px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links li {
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      padding: 10px 15px;
+      display: block;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-color);
+    }
+
+    /* --- DROPDOWN LOGIC --- */
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: var(--secondary-bg);
+      min-width: 180px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      list-style: none;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .dropdown-content a {
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+
+    .dropdown-content a:hover {
+      background-color: var(--hover-bg);
+      color: var(--accent-color);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Dropdown Arrow */
+    .arrow {
+      border: solid var(--text-light);
+      border-width: 0 2px 2px 0;
+      display: inline-block;
+      padding: 3px;
+      margin-left: 5px;
+      vertical-align: middle;
+      transform: rotate(45deg);
+      transition: transform 0.3s ease;
+    }
+
+    .dropdown:hover .arrow {
+      border-color: var(--accent-color);
+      transform: rotate(-135deg);
+    }
+
+    /* --- WEBSITE SECTIONS --- */
+    .hero {
+      background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(34, 40, 49, 0.8)), url('https://picsum.photos/1920/1080') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background-color: var(--accent-color);
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #008c95;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+      scroll-margin-top: 80px; /* Prevents navbar from covering section titles when jumping */
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      border-bottom: 3px solid var(--accent-color);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    /* Gallery Grid Example */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--primary-bg);
+      color: var(--text-light);
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">MyWebsite</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li class="dropdown">
+          <a href="#services" class="dropbtn">Services <i class="arrow down"></i></a>
+          <ul class="dropdown-content">
+            <li><a href="#services">All Services</a></li>
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">SEO Marketing</a></li>
+          </ul>
+        </li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="home" class="hero">
+    <h1>Welcome to Our Website</h1>
+    <p>We provide top-notch digital solutions tailored for your business.</p>
+    <a href="#services" class="btn">Explore Services</a>
+  </header>
+
+  <section id="about" class="section">
+    <h2>About Us</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <p>Discover everything we offer to make your business thrive. We focus on quality, efficiency, and customized modern frameworks.</p>
+    <ul>
+      <li><strong>All Services:</strong> Comprehensive digital audits and strategy management.</li>
+      <li><strong>Web Design:</strong> Responsive and high-converting landing pages.</li>
+      <li><strong>SEO Marketing:</strong> Targeted keyword optimization to outrank your competition.</li>
+    </ul>
+  </section>
+
+  <section id="gallery" class="section">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://picsum.photos/400/300?random=1" alt="Gallery Image 1">
+      <img src="https://picsum.photos/400/300?random=2" alt="Gallery Image 2">
+      <img src="https://picsum.photos/400/300?random=3" alt="Gallery Image 3">
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Have questions? Reach out to us anytime at <strong>info@mywebsite.com</strong> or fill out our incoming client portal.</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MyWebsite. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
